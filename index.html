@@ -9,12 +9,12 @@
     <link rel="icon" href="data:," />
     <title>9487單機同人-說謊之島還有誰</title>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-fw50pqat.css"><script type="module" crossorigin src="./assets/index-qxzgg4x6.js"></script><script>
+  <link rel="stylesheet" crossorigin href="./assets/index-fw50pqat.css"><script type="module" crossorigin src="./assets/index-hsc361fe.js"></script><script>
 (function(){
  var KEY='tian-tang-dan-ji-public-save-v1', icons=null;
  function load(){try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&Array.isArray(t.saves))return t;}catch(e){}return{nextId:1,saves:[],warehouse:'[]'};}
  function store(t){try{localStorage.setItem(KEY,JSON.stringify(t));}catch(e){}}
- function resp(obj,status){return new Response(JSON.stringify(obj),{status:status||200,headers:{'Content-Type':'application/json'}});}
+ function resp(obj,status){return new Response(JSON.stringify(obj&&obj.error?obj:{data:obj}),{status:status||200,headers:{'Content-Type':'application/json'}});}
  var origFetch=window.fetch.bind(window);
  window.fetch=async function(input,init){
   var url=typeof input==='string'?input:(input&&input.url)||'';
