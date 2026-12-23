@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>9487單機同人-說謊之島還有誰</title>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-c5aqn3cr.css"><script type="module" crossorigin src="./assets/index-d7e04n2f.js"></script>
+<script>
+(function(){
+ var KEY='tian-tang-dan-ji-public-save-v1', icons=null;
+ function load(){try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&Array.isArray(t.saves))return t;}catch(e){}return{nextId:1,saves:[],warehouse:'[]'};}
+ function store(t){try{localStorage.setItem(KEY,JSON.stringify(t));}catch(e){}}
+ function resp(obj,status){return new Response(JSON.stringify(obj),{status:status||200,headers:{'Content-Type':'application/json'}});}
+ var origFetch=window.fetch.bind(window);
+ window.fetch=async function(input,init){
+  var url=typeof input==='string'?input:(input&&input.url)||'';
+  if(!/(^|\/)actions(\?|$)/.test(url)) return origFetch(input,init);
+  var body={}; try{body=JSON.parse((init&&init.body)||'{}');}catch(e){}
+  var action=body.action, a=body.args||{}, t=load(), now=new Date().toISOString();
+  if(action==='listSaves') return resp({saves:t.saves.slice().sort(function(x,y){return x.id-y.id;}),warehouse:t.warehouse||'[]'});
+  if(action==='saveGame'){
+    var id=a.id;
+    if(id==null){id=t.nextId++; while(id===998||id===999)id=t.nextId++; t.saves.push({id:id,name:a.name||'',cls:a.cls||'',level:a.level||1,data:a.data,updatedAt:now});}
+    else{var r=t.saves.find(function(x){return x.id===id;}); if(r){r.data=a.data;r.updatedAt=now;if(a.name)r.name=a.name;if(a.cls)r.cls=a.cls;if(a.level)r.level=a.level;} else t.saves.push({id:id,name:a.name||'',cls:a.cls||'',level:a.level||1,data:a.data,updatedAt:now});}
+    if(a.warehouse!=null)t.warehouse=a.warehouse;
+    store(t); return resp({id:id});
+  }
+  if(action==='deleteSave'){t.saves=t.saves.filter(function(x){return x.id!==a.id;});store(t);return resp({ok:true});}
+  if(action==='clearSave'||action==='resetGame'){try{localStorage.removeItem(KEY);}catch(e){}return resp({ok:true});}
+  if(action==='getIcons'){
+    if(!icons){try{icons=await (await origFetch('icons.json')).json();}catch(e){icons={};}}
+    var art={}; (a.paths||[]).forEach(function(p){if(icons[p])art[p]=icons[p];}); return resp({art:art});
+  }
+  if(action==='getGeneratedArt'||action==='getMonsterArt') return resp({art:{}});
+  if(action==='listGeneratedArt') return resp({items:[]});
+  if(action==='generateArtBatch') return resp({generated:0,remaining:0});
+  return resp({error:'public'},500);
+ };
+})();
+</script>
+</head>
+  <body>
+    <div
+      data-generated-space-root=""
+    ></div>
+  </body>
+</html>
